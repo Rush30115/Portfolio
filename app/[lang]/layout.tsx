@@ -62,6 +62,7 @@ export const metadata: Metadata = {
     title: "Rushank Kamatagi | Embedded Systems, VLSI & IoT Portfolio",
     description:
       "Official portfolio of Rushank Kamatagi — Embedded Systems, VLSI, and IoT Portfolio.",
+    creator: "@rushank3011",
     images: ["/Portfolio/rushank.jpeg"],
   },
   robots: {
@@ -105,6 +106,7 @@ const personJsonLd = {
     "https://linkedin.com/in/rushank-k-b11213287",
     "https://github.com/Rush30115",
     "https://www.instagram.com/rushank3011/",
+    "https://x.com/rushank3011",
   ],
   knowsAbout: [
     "Embedded Systems",
