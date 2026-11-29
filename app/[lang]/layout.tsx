@@ -107,6 +107,7 @@ const personJsonLd = {
     "https://github.com/Rush30115",
     "https://www.instagram.com/rushank3011/",
     "https://x.com/rushank3011",
+    "https://www.youtube.com/@rushank3011",
   ],
   knowsAbout: [
     "Embedded Systems",
