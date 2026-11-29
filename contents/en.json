@@ -20,7 +20,7 @@
             "year": "2026",
             "description": "Developed a safety-focused hardware-software prototype on an RC Car platform to prevent driver fatigue incidents.\n\nDeployed Hugging Face vision models on a Python backend with real-time video stream processing. Integrated immediate physical alerting mechanisms (buzzer and motor cut-off ignition switch) via Arduino microcontroller over serial communication.",
             "image": "",
-            "repo": "https://github.com/Rush30115",
+            "repo": "https://github.com/Rush30115/DROWSINESS-DETECTION-SYSTEM",
             "stack": [
                 "Python",
                 "Arduino",
