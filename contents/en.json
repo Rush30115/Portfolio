@@ -61,6 +61,23 @@
                 "LittleFS",
                 "Ubidots"
             ]
+        },
+        {
+            "id": "4",
+            "title": "Xiaomi Interconnect for Linux",
+            "category": "Desktop Systems & Linux Continuity",
+            "year": "2026",
+            "description": "An open-source Ubuntu/Linux desktop application and CLI bringing Xiaomi HyperConnect-style device continuity to Linux using Python, PyQt5, authorized wireless ADB, and scrcpy.\n\nSupports wireless pairing with Xiaomi/HyperOS identity enforcement, SHA-256 verified file transfers, live battery telemetry, and screen/camera/clipboard adapters, backed by 111 regression tests.",
+            "image": "",
+            "repo": "https://github.com/Rush30115/xiaomi-interconnect-linux",
+            "stack": [
+                "Python",
+                "PyQt5",
+                "Linux",
+                "ADB",
+                "scrcpy",
+                "HyperOS"
+            ]
         }
     ],
     "roadmap": [
