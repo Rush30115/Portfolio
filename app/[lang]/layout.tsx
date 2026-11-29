@@ -104,6 +104,7 @@ const personJsonLd = {
   sameAs: [
     "https://linkedin.com/in/rushank-k-b11213287",
     "https://github.com/Rush30115",
+    "https://www.instagram.com/rushank3011/",
   ],
   knowsAbout: [
     "Embedded Systems",
