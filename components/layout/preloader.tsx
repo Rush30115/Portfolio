@@ -12,7 +12,7 @@ export function Preloader() {
         const timer = setTimeout(() => {
             setIsLoading(false);
             document.body.style.overflow = "";
-        }, 1200);
+        }, 300);
 
         document.body.style.overflow = "hidden";
 
@@ -30,7 +30,7 @@ export function Preloader() {
                     initial={{ y: 0 }}
                     exit={{
                         y: "-100%",
-                        transition: { duration: 0.9, ease: [0.76, 0, 0.24, 1] }
+                        transition: { duration: 0.45, ease: [0.76, 0, 0.24, 1] }
                     }}
                     className="fixed inset-0 z-99999 flex flex-col items-center justify-center bg-background pointer-events-auto"
                 >
@@ -84,7 +84,7 @@ export function Preloader() {
 
                             <div className="absolute inset-3 rounded-full border border-border/50 bg-secondary/10 backdrop-blur-md overflow-hidden flex items-center justify-center">
                                 <Image
-                                    src={getAssetPath("/rushank-logo.png")}
+                                    src={getAssetPath("/rushank-logo.webp")}
                                     alt="Rushank Logo"
                                     width={64}
                                     height={64}

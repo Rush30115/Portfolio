@@ -4,8 +4,13 @@ import { ArrowRight } from "lucide-react";
 import { BlurReveal } from "@/components/effects/blur-reveal";
 import { useLanguage } from "@/providers/language-provider";
 import { useState } from "react";
-import { AboutModal } from "@/components/modals/about-modal";
+import dynamic from "next/dynamic";
 import { HangingProfile } from "@/components/widgets/hanging-profile";
+
+const AboutModal = dynamic(
+    () => import("@/components/modals/about-modal").then((m) => m.AboutModal),
+    { ssr: false }
+);
 
 export default function About() {
     const { content, dict } = useLanguage();

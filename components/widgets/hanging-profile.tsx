@@ -169,9 +169,10 @@ export function HangingProfile() {
       >
         <div className="w-20 h-20 rounded-full overflow-hidden border border-foreground/20 mb-3 bg-foreground/5 relative pointer-events-none group-hover:border-foreground/40 transition-colors duration-300">
           <Image
-            src={getAssetPath("/rushank.jpeg")}
+            src={getAssetPath("/rushank.webp")}
             alt="Rushank"
             fill
+            sizes="80px"
             className="object-cover object-center"
           />
         </div>

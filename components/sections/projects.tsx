@@ -6,8 +6,13 @@ import { ArrowUpRight, Code2 } from "lucide-react";
 import { useLanguage } from "@/providers/language-provider";
 import { useMediaQuery, BREAKPOINTS } from "@/hooks/use-media-query";
 import { BlurReveal } from "@/components/effects/blur-reveal";
-import { ProjectModal } from "@/components/modals/project-modal";
+import dynamic from "next/dynamic";
 import type { ProjectItem } from "@/types/project";
+
+const ProjectModal = dynamic(
+    () => import("@/components/modals/project-modal").then((m) => m.ProjectModal),
+    { ssr: false }
+);
 
 export default function Projects() {
     const { content, dict } = useLanguage();

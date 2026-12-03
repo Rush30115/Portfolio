@@ -5,9 +5,14 @@ import Image from "next/image";
 import { useScroll, useTransform, useMotionTemplate, motion } from "framer-motion";
 import { useLanguage } from "@/providers/language-provider";
 import { ArrowRight, Mouse } from "lucide-react";
-import { ContactModal } from "@/components/modals/contact-modal";
+import dynamic from "next/dynamic";
 import { InteractiveParticles } from "@/components/effects/interactive-particles";
 import { getAssetPath } from "@/lib/assets";
+
+const ContactModal = dynamic(
+    () => import("@/components/modals/contact-modal").then((m) => m.ContactModal),
+    { ssr: false }
+);
 
 export default function Hero() {
     const { content, dict } = useLanguage();
@@ -42,11 +47,12 @@ export default function Hero() {
             >
                 <div className="relative w-full aspect-3/4 overflow-hidden rounded-4xl border border-border/5 opacity-50 md:opacity-80">
                     <Image
-                        src={getAssetPath("/rushank.jpeg")}
+                        src={getAssetPath("/rushank.webp")}
                         alt="Rushank wearing a black suit"
                         fill
                         sizes="(max-width: 640px) 220px, (max-width: 768px) 260px, (max-width: 1024px) 340px, (max-width: 1280px) 400px, (max-width: 1536px) 440px, 480px"
                         priority
+                        fetchPriority="high"
                         className="object-cover object-center grayscale contrast-[1.08] brightness-[0.8]"
                     />
                 </div>
