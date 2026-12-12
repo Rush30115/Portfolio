@@ -40,13 +40,13 @@ export default function Contact() {
                     <BlurReveal>
                         <a
                             href={`mailto:${content.contact.email}`}
-                            className="group flex flex-col md:flex-row md:items-center justify-between py-10 md:py-14 border-b border-border/50 transition-all duration-700 hover:px-8"
+                            className="group flex flex-col md:flex-row md:items-center justify-between py-10 md:py-14 border-b border-border/50 transition-colors duration-700"
                         >
-                            <span className="text-sm font-mono tracking-widest text-muted-foreground uppercase mb-4 md:mb-0 transition-colors duration-500 group-hover:text-foreground">
+                            <span className="text-sm font-mono tracking-widest text-muted-foreground uppercase mb-4 md:mb-0 transition-all duration-500 group-hover:text-foreground group-hover:translate-x-2">
                                 {dict.sendEmail}
                             </span>
-                            <div className="flex items-center gap-8">
-                                <span className="text-2xl lg:text-3xl font-semibold tracking-tight text-foreground transition-all duration-500 group-hover:text-primary group-hover:scale-[1.02] origin-left md:origin-right">
+                            <div className="flex items-center gap-8 transition-transform duration-500 group-hover:-translate-x-2">
+                                <span className="text-2xl lg:text-3xl font-semibold tracking-tight text-foreground transition-colors duration-500 group-hover:text-primary">
                                     {content.contact.email}
                                 </span>
                                 <div className="w-10 h-10 rounded-full border border-border/50 items-center justify-center bg-background group-hover:bg-foreground group-hover:border-foreground transition-all duration-700 shrink-0 opacity-0 -translate-x-8 group-hover:opacity-100 group-hover:translate-x-0 hidden md:flex">
@@ -58,13 +58,13 @@ export default function Contact() {
                     <BlurReveal>
                         <a
                             href={`tel:${sanitizePhone(content.contact.phone)}`}
-                            className="group flex flex-col md:flex-row md:items-center justify-between py-10 md:py-14 border-b border-border/50 transition-all duration-700 hover:px-8"
+                            className="group flex flex-col md:flex-row md:items-center justify-between py-10 md:py-14 border-b border-border/50 transition-colors duration-700"
                         >
-                            <span className="text-sm font-mono tracking-widest text-muted-foreground uppercase mb-4 md:mb-0 transition-colors duration-500 group-hover:text-foreground">
+                            <span className="text-sm font-mono tracking-widest text-muted-foreground uppercase mb-4 md:mb-0 transition-all duration-500 group-hover:text-foreground group-hover:translate-x-2">
                                 {dict.directLine}
                             </span>
-                            <div className="flex items-center gap-8">
-                                <span className="text-2xl lg:text-3xl font-semibold tracking-tight text-foreground transition-all duration-500 group-hover:text-primary group-hover:scale-[1.02] origin-left md:origin-right">
+                            <div className="flex items-center gap-8 transition-transform duration-500 group-hover:-translate-x-2">
+                                <span className="text-2xl lg:text-3xl font-semibold tracking-tight text-foreground transition-colors duration-500 group-hover:text-primary">
                                     {content.contact.phone}
                                 </span>
                                 <div className="w-10 h-10 rounded-full border border-border/50 items-center justify-center bg-background group-hover:bg-foreground group-hover:border-foreground transition-all duration-700 shrink-0 opacity-0 -translate-x-8 group-hover:opacity-100 group-hover:translate-x-0 hidden md:flex">

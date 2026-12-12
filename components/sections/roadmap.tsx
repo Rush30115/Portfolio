@@ -66,15 +66,20 @@ export default function Roadmap() {
 
                     <motion.div
                         style={{ scaleY, originY: 0 }}
-                        className="absolute left-6 md:left-1/2 top-0 bottom-0 w-[2px] bg-linear-to-b from-primary via-primary to-transparent shadow-[0_0_10px_rgba(var(--primary),0.5)] -translate-x-1/2 z-10"
+                        className="absolute left-6 md:left-1/2 top-0 bottom-0 w-[2px] bg-linear-to-b from-primary via-primary to-transparent shadow-[0_0_10px_color-mix(in_oklch,var(--primary)_50%,transparent)] -translate-x-1/2 z-10"
                     />
 
                     <div className="flex flex-col w-full gap-8 md:gap-24 relative z-20">
-                        {roadmapItems.map((item: RoadmapItem, index: number) => (
+                        {roadmapItems.length === 0 ? (
+                            <p className="text-sm text-muted-foreground font-mono text-center">
+                                {dict.emptyRoadmap}
+                            </p>
+                        ) : roadmapItems.map((item: RoadmapItem, index: number) => (
                             <TimelineNode
                                 key={item.id}
                                 item={item}
                                 isEven={index % 2 === 0}
+                                currentExperienceLabel={dict.currentExperience}
                             />
                         ))}
                     </div>
@@ -84,12 +89,20 @@ export default function Roadmap() {
     );
 }
 
-const TimelineNode = ({ item, isEven }: { item: RoadmapItem, isEven: boolean }) => {
+const TimelineNode = ({
+    item,
+    isEven,
+    currentExperienceLabel,
+}: {
+    item: RoadmapItem;
+    isEven: boolean;
+    currentExperienceLabel: string;
+}) => {
     return (
         <div className="relative grid w-full grid-cols-1 gap-6 md:grid-cols-2 md:items-center md:gap-x-24 md:gap-y-0">
 
             <div className="absolute left-6 top-8 md:left-1/2 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 w-8 h-8 md:w-10 md:h-10 rounded-full border border-border/50 bg-background z-20 flex items-center justify-center shadow-lg group-hover:border-primary/50 transition-colors duration-500">
-                <div className="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-primary shadow-[0_0_10px_rgba(var(--primary),0.8)]" />
+                <div className="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-primary shadow-[0_0_10px_color-mix(in_oklch,var(--primary)_80%,transparent)]" />
             </div>
 
             <div
@@ -117,8 +130,12 @@ const TimelineNode = ({ item, isEven }: { item: RoadmapItem, isEven: boolean }) 
                                 {item.year}
                             </h3>
 
-                            <p className="text-muted-foreground text-sm md:text-base leading-relaxed mt-2 max-w-sm ml-0 md:max-w-md"
-                                style={{ marginLeft: isEven ? 'auto' : '0' }}>
+                            <p
+                                className={cn(
+                                    "text-muted-foreground text-sm md:text-base leading-relaxed mt-2 max-w-sm md:max-w-md",
+                                    isEven ? "md:ml-auto" : "md:ml-0"
+                                )}
+                            >
                                 {item.description}
                             </p>
 
@@ -157,8 +174,8 @@ const TimelineNode = ({ item, isEven }: { item: RoadmapItem, isEven: boolean }) 
                             isEven ? "md:text-left" : "md:text-right"
                         )}>
                             <div className={cn("flex items-center gap-2 mb-2", isEven ? "md:justify-start" : "md:justify-end")}>
-                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest bg-primary/20 text-primary border border-primary/30">
-                                    Current Experience
+                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono uppercase tracking-widest bg-primary/20 text-primary border border-primary/30">
+                                    {currentExperienceLabel}
                                 </span>
                             </div>
 
@@ -177,7 +194,7 @@ const TimelineNode = ({ item, isEven }: { item: RoadmapItem, isEven: boolean }) 
                                     {item.parallel.stack.map((tag: string) => (
                                         <span
                                             key={tag}
-                                            className="text-[10px] uppercase tracking-wider text-foreground/80 font-medium px-2.5 py-0.5 rounded-full border border-primary/20 bg-background/60 shadow-xs"
+                                            className="text-xs uppercase tracking-wider text-foreground/80 font-medium px-2.5 py-0.5 rounded-full border border-primary/20 bg-background/60 shadow-xs"
                                         >
                                             {tag}
                                         </span>

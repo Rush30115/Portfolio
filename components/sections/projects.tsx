@@ -119,10 +119,15 @@ export default function Projects() {
                             </BlurReveal>
                         </div>
                         <div className="flex flex-col w-full max-w-full px-container gap-container">
-                            {content.projects.map((project: ProjectItem) => (
+                            {(content.projects?.length ?? 0) === 0 ? (
+                                <p className="text-sm text-muted-foreground font-mono">
+                                    {dict.emptyProjects}
+                                </p>
+                            ) : content.projects.map((project: ProjectItem) => (
                                 <ProjectCard
                                     key={project.id}
                                     project={project}
+                                    detailsLabel={dict.projectDetails}
                                     onClick={() => handleOpenProject(project)}
                                 />
                             ))}
@@ -173,6 +178,7 @@ export default function Projects() {
                             <ProjectCard
                                 key={project.id}
                                 project={project}
+                                detailsLabel={dict.projectDetails}
                                 onClick={() => handleOpenProject(project)}
                             />
                         ))}
@@ -195,12 +201,22 @@ export default function Projects() {
     );
 }
 
-const ProjectCard = React.memo(function ProjectCard({ project, onClick }: { project: ProjectItem; onClick?: () => void }) {
+const ProjectCard = React.memo(function ProjectCard({
+    project,
+    detailsLabel,
+    onClick,
+}: {
+    project: ProjectItem;
+    detailsLabel: string;
+    onClick?: () => void;
+}) {
     return (
         <BlurReveal>
-            <div
+            <button
+                type="button"
                 onClick={onClick}
-                className="group relative w-full xl:w-[42vw] aspect-4/3 shrink-0 xl:mx-6 cursor-pointer select-none"
+                aria-label={`${detailsLabel} ${project.title}`}
+                className="group relative w-full xl:w-[42vw] aspect-4/3 shrink-0 xl:mx-6 cursor-pointer select-none text-left rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
                 <div className="relative w-full h-full overflow-hidden rounded-3xl bg-card/60 backdrop-blur-md border border-border/60 p-8 xl:p-12 flex flex-col justify-between transition-all duration-500 ease-out group-hover:border-foreground/40 group-hover:bg-card/90 group-hover:shadow-2xl">
                     {/* Background subtle grid pattern & optional project visual */}
@@ -216,7 +232,7 @@ const ProjectCard = React.memo(function ProjectCard({ project, onClick }: { proj
                             <div className="absolute inset-0 bg-linear-to-t from-card via-card/85 to-card/65" />
                         </div>
                     )}
-                    <div className="absolute inset-0 bg-grid-white/[0.02] pointer-events-none" />
+                    <div className="absolute inset-0 bg-grid-subtle pointer-events-none" />
                     <div className="absolute -top-24 -right-24 w-64 h-64 bg-foreground/[0.03] rounded-full blur-3xl pointer-events-none group-hover:bg-foreground/[0.08] transition-colors duration-700" />
 
                     {/* Top row: Category, Year, and External indicator icon */}
@@ -225,12 +241,12 @@ const ProjectCard = React.memo(function ProjectCard({ project, onClick }: { proj
                             <span className="text-xs xl:text-sm font-mono tracking-widest text-muted-foreground uppercase">
                                 {project.category}
                             </span>
-                            <span className="text-[11px] font-mono text-muted-foreground/60">
+                            <span className="text-xs font-mono text-muted-foreground/60">
                                 {project.year}
                             </span>
                         </div>
 
-                        <div className="w-10 h-10 rounded-full border border-border/70 flex items-center justify-center text-muted-foreground group-hover:text-foreground group-hover:border-foreground/50 group-hover:scale-110 transition-all duration-300">
+                        <div aria-hidden="true" className="w-10 h-10 rounded-full border border-border/70 flex items-center justify-center text-muted-foreground group-hover:text-foreground group-hover:border-foreground/50 group-hover:scale-110 transition-all duration-300">
                             <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </div>
                     </div>
@@ -242,7 +258,7 @@ const ProjectCard = React.memo(function ProjectCard({ project, onClick }: { proj
                                 {project.stack.slice(0, 4).map((tech) => (
                                     <span
                                         key={tech}
-                                        className="text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full border border-border/50 bg-secondary/30 text-muted-foreground"
+                                        className="text-xs font-mono uppercase tracking-wider px-3 py-1 rounded-full border border-border/50 bg-secondary/30 text-muted-foreground"
                                     >
                                         {tech}
                                     </span>
@@ -260,7 +276,7 @@ const ProjectCard = React.memo(function ProjectCard({ project, onClick }: { proj
                         </div>
                     </div>
                 </div>
-            </div>
+            </button>
         </BlurReveal>
     );
 });

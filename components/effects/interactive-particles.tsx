@@ -86,6 +86,7 @@ export function InteractiveParticles() {
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
 
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         let animationFrameId = 0;
         let isVisible = false;
         let particles: Particle[] = [];
@@ -128,7 +129,7 @@ export function InteractiveParticles() {
         };
 
         const startLoop = () => {
-            if (animationFrameId) return;
+            if (prefersReducedMotion || animationFrameId) return;
             animationFrameId = requestAnimationFrame(animate);
         };
 
@@ -185,6 +186,13 @@ export function InteractiveParticles() {
         window.addEventListener("mouseleave", handleMouseLeave);
 
         resizeCanvas();
+
+        if (prefersReducedMotion) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].draw(ctx, cachedIsDark);
+            }
+        }
 
         return () => {
             window.removeEventListener("resize", resizeCanvas);

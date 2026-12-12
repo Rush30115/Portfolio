@@ -7,7 +7,7 @@ const HIGHLIGHT_MAP: Record<"bold" | "italic", string> = {
 
 
 function parseInline(text: string): React.ReactNode {
-    const regex = /\*{2}(.+?)\*{2}|\*(.+?)\*/g;
+    const regex = /\*{2}(.+?)\*{2}|\*(.+?)\*|`([^`]+)`/g;
     const parts: React.ReactNode[] = [];
     let lastIndex = 0;
     let match;
@@ -15,15 +15,26 @@ function parseInline(text: string): React.ReactNode {
     while ((match = regex.exec(text)) !== null) {
         if (match.index > lastIndex) parts.push(text.slice(lastIndex, match.index));
 
-        const isBold = match[1] !== undefined;
-        const styleKey = isBold ? "bold" : "italic";
-        const matchedText = isBold ? match[1] : match[2];
+        if (match[3] !== undefined) {
+            parts.push(
+                <code
+                    key={match.index}
+                    className="font-mono text-[0.9em] px-1.5 py-0.5 rounded bg-secondary/60 border border-border/50 text-foreground"
+                >
+                    {match[3]}
+                </code>
+            );
+        } else {
+            const isBold = match[1] !== undefined;
+            const styleKey = isBold ? "bold" : "italic";
+            const matchedText = isBold ? match[1] : match[2];
 
-        parts.push(
-            <span key={match.index} className={HIGHLIGHT_MAP[styleKey]}>
-                {matchedText}
-            </span>
-        );
+            parts.push(
+                <span key={match.index} className={HIGHLIGHT_MAP[styleKey]}>
+                    {matchedText}
+                </span>
+            );
+        }
 
         lastIndex = match.index + match[0].length;
     }
@@ -35,7 +46,7 @@ function parseInline(text: string): React.ReactNode {
 
 export function parseMarkdown<T>(data: T): T {
     if (typeof data === "string") {
-        if (!/\*{1,2}[^*]+\*{1,2}/.test(data) && !data.includes("\n\n")) return data;
+        if (!/\*{1,2}[^*]+\*{1,2}|`[^`]+`/.test(data) && !data.includes("\n\n")) return data;
 
         const paragraphs = data.split("\n\n");
         if (paragraphs.length === 1) return parseInline(data) as unknown as T;

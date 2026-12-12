@@ -1,12 +1,13 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { getAssetPath } from "@/lib/assets";
 
 export function Preloader() {
     const [isLoading, setIsLoading] = useState(true);
+    const shouldReduceMotion = useReducedMotion();
 
     useEffect(() => {
         const timer = setTimeout(() => {
@@ -35,15 +36,15 @@ export function Preloader() {
                     className="fixed inset-0 z-99999 flex flex-col items-center justify-center bg-background pointer-events-auto"
                 >
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.8, filter: "blur(10px)" }}
-                        animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                        exit={{ opacity: 0, scale: 0.9, filter: "blur(10px)", transition: { duration: 0.4 } }}
-                        transition={{ duration: 0.6, ease: "easeOut" }}
+                        initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.8, filter: "blur(10px)" }}
+                        animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1, filter: "blur(0px)" }}
+                        exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.9, filter: "blur(10px)", transition: { duration: 0.4 } }}
+                        transition={{ duration: shouldReduceMotion ? 0.15 : 0.6, ease: "easeOut" }}
                         className="relative z-10 flex flex-col items-center gap-8"
                     >
                         <div className="relative flex items-center justify-center w-36 h-36">
                             <motion.svg
-                                animate={{ rotate: 360 }}
+                                animate={shouldReduceMotion ? undefined : { rotate: 360 }}
                                 transition={{ duration: 12, ease: "linear", repeat: Infinity }}
                                 viewBox="0 0 100 100"
                                 className="absolute inset-0 w-full h-full opacity-40"

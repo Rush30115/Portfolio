@@ -30,7 +30,7 @@ export function ProjectModal({ open, onOpenChange, project }: ProjectModalProps)
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent
                 showCloseButton={true}
-                className="flex flex-col sm:max-w-[800px] w-[95vw] max-h-[90vh] p-0 gap-0 border-border/50 bg-background/95 backdrop-blur-xl shrink-0"
+                className="flex flex-col sm:max-w-3xl w-[95vw] max-h-[90vh] p-0 gap-0 border-border/50 bg-background/95 backdrop-blur-xl shrink-0"
             >
                 <DialogHeader className="sr-only">
                     <DialogTitle>{project.title}</DialogTitle>

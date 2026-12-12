@@ -3,8 +3,10 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { getAssetPath } from "@/lib/assets";
+import { useLanguage } from "@/providers/language-provider";
 
 export function HangingProfile() {
+  const { dict } = useLanguage();
   const boxRef = useRef<HTMLDivElement>(null);
   const ropeRef = useRef<SVGLineElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -23,6 +25,16 @@ export function HangingProfile() {
   });
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      if (boxRef.current && ropeRef.current) {
+        ropeRef.current.setAttribute("x2", "150");
+        ropeRef.current.setAttribute("y2", ropeLength.toString());
+        boxRef.current.style.transform = `translate(0px, ${ropeLength}px) rotate(0rad)`;
+      }
+      return;
+    }
+
     let animationFrameId = 0;
     let isVisible = false;
 
@@ -158,8 +170,20 @@ export function HangingProfile() {
 
       <div
         ref={boxRef}
+        role="img"
+        tabIndex={0}
+        aria-label={`Rushank — ${dict.profileRole}`}
         onPointerDown={handlePointerDown}
-        className="absolute top-0 flex flex-col items-center justify-center p-4 w-[140px] rounded-2xl bg-background/40 backdrop-blur-md border border-foreground/10 cursor-grab shadow-2xl select-none group hover:bg-background/60 transition-colors duration-300"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            state.current.velocity -= 0.08;
+          } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            state.current.velocity += 0.08;
+          }
+        }}
+        className="absolute top-0 flex flex-col items-center justify-center p-4 w-[140px] rounded-2xl bg-background/40 backdrop-blur-md border border-foreground/10 cursor-grab shadow-2xl select-none group hover:bg-background/60 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         style={{
           left: "50%",
           marginLeft: "-70px",
@@ -180,8 +204,8 @@ export function HangingProfile() {
           <span className="text-xs font-bold tracking-[0.2em] text-foreground/80">
             RUSHANK
           </span>
-          <span className="text-[10px] uppercase tracking-wider text-muted-foreground text-center">
-            VLSI & ECE
+          <span className="text-xs uppercase tracking-wider text-muted-foreground text-center">
+            {dict.profileRole}
           </span>
         </div>
 

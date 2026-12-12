@@ -2,7 +2,7 @@
 
 import { useRef, useState, useCallback } from "react";
 import Image from "next/image";
-import { useScroll, useTransform, useMotionTemplate, motion } from "framer-motion";
+import { useScroll, useTransform, useMotionTemplate, useReducedMotion, motion } from "framer-motion";
 import { useLanguage } from "@/providers/language-provider";
 import { ArrowRight, ChevronDown, ExternalLink, FileText, Mouse } from "lucide-react";
 import dynamic from "next/dynamic";
@@ -24,6 +24,7 @@ export default function Hero() {
     const { content, dict } = useLanguage();
     const containerRef = useRef<HTMLDivElement>(null);
     const [contactOpen, setContactOpen] = useState(false);
+    const shouldReduceMotion = useReducedMotion();
 
     const { scrollY } = useScroll();
     const opacity = useTransform(scrollY, [0, 800], [1, 0]);
@@ -68,13 +69,13 @@ export default function Hero() {
             </motion.div>
 
             <motion.div
-                style={{ opacity, scale, y, filter }}
+                style={shouldReduceMotion ? undefined : { opacity, scale, y, filter }}
                 className="relative z-20 flex-1 flex flex-col gap-6 sm:gap-8 xl:gap-12 justify-end w-full h-full will-change-[opacity,transform,filter]"
             >
 
                 <div className="flex justify-between items-start w-full">
 
-                    <div className="text-4xl sm:text-6xl text-foreground/10 grunge-text rotate-90 pointer-events-none select-none">
+                    <div className="text-4xl sm:text-6xl text-foreground/10 rotate-90 pointer-events-none select-none">
                         {"////"}
                     </div>
 
@@ -82,7 +83,7 @@ export default function Hero() {
                         <div className="w-px h-12 bg-border relative overflow-hidden">
                             <motion.div
                                 className="absolute top-0 left-0 w-full h-1/2 bg-foreground"
-                                animate={{
+                                animate={shouldReduceMotion ? undefined : {
                                     y: ["0%", "100%", "0%"]
                                 }}
                                 transition={{
@@ -92,15 +93,15 @@ export default function Hero() {
                                 }}
                             />
                         </div>
-                        <span className="text-[9px] font-mono tracking-[0.3em] uppercase text-muted-foreground [writing-mode:vertical-lr]">
+                        <span className="text-xs font-mono tracking-[0.25em] uppercase text-muted-foreground [writing-mode:vertical-lr]">
                             {dict.scrollDown}
                         </span>
                     </div>
                 </div>
 
-                <div className="w-full mt-auto flex flex-col justify-center relative z-20 mix-blend-difference">
+                <div className="w-full mt-auto flex flex-col justify-center relative z-20 dark:mix-blend-difference">
                     <div className="overflow-hidden">
-                        <h1 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl 3xl:text-[140px] font-black tracking-tighter leading-[0.85] text-foreground uppercase whitespace-nowrap">
+                        <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl 3xl:text-[140px] font-black tracking-tighter leading-[0.85] text-foreground uppercase">
                             RUSHANK&apos;S
                             <br />
                             <span className="text-foreground/80">
@@ -111,8 +112,8 @@ export default function Hero() {
                 </div>
 
                 <div className="space-y-6 sm:space-y-8 xl:space-y-10">
-                    <p className="sm:text-lg 2xl:text-xl text-muted-foreground font-light leading-relaxed max-w-xl mix-blend-difference">
-                        {content.about.description}
+                    <p className="sm:text-lg 2xl:text-xl text-muted-foreground font-light leading-relaxed max-w-xl">
+                        {content.about.tagline}
                     </p>
 
                     <div className="flex flex-col sm:flex-row flex-wrap sm:items-center gap-4">
@@ -166,10 +167,10 @@ export default function Hero() {
                                     >
                                         <div className="flex flex-col">
                                             <span className="text-xs font-semibold tracking-wider uppercase text-foreground">
-                                                Embedded &amp; Edge-AI
+                                                {dict.resumes.embeddedTitle}
                                             </span>
-                                            <span className="text-[11px] text-muted-foreground">
-                                                ESP-IDF, FreeRTOS, KiCad, ONNX
+                                            <span className="text-xs text-muted-foreground">
+                                                {dict.resumes.embeddedSubtitle}
                                             </span>
                                         </div>
                                         <ExternalLink className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
@@ -184,10 +185,10 @@ export default function Hero() {
                                     >
                                         <div className="flex flex-col">
                                             <span className="text-xs font-semibold tracking-wider uppercase text-foreground">
-                                                VLSI, RTL &amp; Hardware
+                                                {dict.resumes.vlsiTitle}
                                             </span>
-                                            <span className="text-[11px] text-muted-foreground">
-                                                SystemVerilog, Verilator, Yosys, OpenROAD
+                                            <span className="text-xs text-muted-foreground">
+                                                {dict.resumes.vlsiSubtitle}
                                             </span>
                                         </div>
                                         <ExternalLink className="w-3.5 h-3.5 text-muted-foreground shrink-0" />

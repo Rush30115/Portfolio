@@ -1,6 +1,7 @@
 {
     "about": {
         "intro": "Engineering **Silicon** & Systems — *Electronics & Communication Engineer*.",
+        "tagline": "ECE undergraduate designing verifiable SystemVerilog silicon, industrial KiCad PCBs, and offline Edge-AI systems.",
         "description": "Building across RTL verification, chip-level KiCad PCB design, ESP32/ESP-IDF firmware, and offline Edge-AI pipelines that run directly on embedded, desktop, and mobile hardware.",
         "full": "Hi, I'm **Rushank Kamatagi**. I am an Electronics & Communication Engineering (ECE) undergraduate (Class of 2028) at VTU (BLDEA’s V.P. Dr. P.G.H. College of Engineering & Technology, Vijayapura) and a Core Member of Idea-Café (R&D Cell / IIC).\n\nOn the **hardware and silicon** side, I work on SystemVerilog RTL architecture and formal EDA verification flows (Verilator, Yosys SAT, OpenROAD, Cocotb) alongside industrial chip-level KiCad schematic capture (`ESP32-S3`, `4G LTE`, `DS3231M`, `RS-485/RTD/4–20 mA` sensor interfaces) and dual-core FreeRTOS firmware in ESP-IDF.\n\nOn the **systems and Edge-AI** side, I build low-latency audio DSP and offline inference pipelines—combining real-time PyTorch STFT enhancement over ESP8266/ESP32 Wi-Fi with cross-platform local dictation (`C++` Android NDK + `ONNX Runtime` + `whisper.cpp`), Linux desktop continuity tools (`PyQt5` + wireless `ADB`/`scrcpy`), and native GNOME Shell extensions."
     },

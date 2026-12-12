@@ -60,7 +60,11 @@ export default function Stack() {
                 </div>
 
                 <div className="flex flex-col gap-container mb-6">
-                    {categories.map((category, catIndex) => (
+                    {categories.length === 0 ? (
+                        <p className="text-sm text-muted-foreground font-mono">
+                            {dict.emptyStack}
+                        </p>
+                    ) : categories.map((category, catIndex) => (
                         <BlurReveal key={category.title}>
                             <div>
                                 <div className="flex items-center gap-3 mb-6">
@@ -77,7 +81,7 @@ export default function Stack() {
                                         <HoverCard key={item.name} openDelay={50} closeDelay={50}>
                                             <HoverCardTrigger asChild>
                                                 <div className="group flex items-center gap-3.5 py-2.5 px-1.5 shrink-0 cursor-pointer">
-                                                    <div className="w-6 h-6 shrink-0 flex items-center justify-center transition-all duration-300 ease-out opacity-70 dark:opacity-85 grayscale contrast-125 dark:brightness-125 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-125 group-hover:brightness-100 group-hover:drop-shadow-[0_0_12px_rgba(255,255,255,0.35)]">
+                                                    <div className="w-6 h-6 shrink-0 flex items-center justify-center transition-all duration-300 ease-out opacity-70 dark:opacity-85 grayscale contrast-125 dark:brightness-125 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-125 group-hover:brightness-100 group-hover:drop-shadow-[0_0_12px_color-mix(in_oklch,var(--foreground)_30%,transparent)]">
                                                         <Image src={getAssetPath(item.icon)} alt={item.name} width={24} height={24} className="w-full h-full object-contain" unoptimized={item.icon.endsWith('.svg')} />
                                                     </div>
                                                     <span className="text-base font-medium tracking-wide text-muted-foreground transition-colors duration-300 ease-out group-hover:text-foreground">
@@ -100,7 +104,7 @@ export default function Stack() {
                                                     <span className="text-sm sm:text-base font-bold tracking-[0.15em] uppercase text-foreground">
                                                         {item.name}
                                                     </span>
-                                                    <span className="text-[11px] text-muted-foreground uppercase tracking-widest font-mono">
+                                                    <span className="text-xs text-muted-foreground uppercase tracking-widest font-mono">
                                                         {category.title}
                                                     </span>
                                                 </div>
