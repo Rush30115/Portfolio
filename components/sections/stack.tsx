@@ -20,6 +20,14 @@ export default function Stack() {
             items: content.stack?.embedded || [],
         },
         {
+            title: dict.siliconStack || "Silicon, RTL & EDA",
+            items: content.stack?.silicon || [],
+        },
+        {
+            title: dict.aiSystemsStack || "Edge AI & Native Systems",
+            items: content.stack?.aiSystems || [],
+        },
+        {
             title: dict.protocolsStack || "Protocols & Communication",
             items: content.stack?.protocols || [],
         },

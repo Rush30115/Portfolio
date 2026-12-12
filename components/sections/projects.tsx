@@ -3,6 +3,8 @@
 import { motion, useTransform, useScroll, useSpring } from "framer-motion";
 import React, { useRef, useState, useEffect } from "react";
 import { ArrowUpRight, Code2 } from "lucide-react";
+import Image from "next/image";
+import { getAssetPath } from "@/lib/assets";
 import { useLanguage } from "@/providers/language-provider";
 import { useMediaQuery, BREAKPOINTS } from "@/hooks/use-media-query";
 import { BlurReveal } from "@/components/effects/blur-reveal";
@@ -201,7 +203,19 @@ const ProjectCard = React.memo(function ProjectCard({ project, onClick }: { proj
                 className="group relative w-full xl:w-[42vw] aspect-4/3 shrink-0 xl:mx-6 cursor-pointer select-none"
             >
                 <div className="relative w-full h-full overflow-hidden rounded-3xl bg-card/60 backdrop-blur-md border border-border/60 p-8 xl:p-12 flex flex-col justify-between transition-all duration-500 ease-out group-hover:border-foreground/40 group-hover:bg-card/90 group-hover:shadow-2xl">
-                    {/* Background subtle grid pattern */}
+                    {/* Background subtle grid pattern & optional project visual */}
+                    {project.image && (
+                        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+                            <Image
+                                src={getAssetPath(project.image)}
+                                alt={project.title}
+                                fill
+                                sizes="(max-width: 1280px) 100vw, 42vw"
+                                className="object-cover object-center opacity-15 group-hover:opacity-25 group-hover:scale-105 transition-all duration-700"
+                            />
+                            <div className="absolute inset-0 bg-linear-to-t from-card via-card/85 to-card/65" />
+                        </div>
+                    )}
                     <div className="absolute inset-0 bg-grid-white/[0.02] pointer-events-none" />
                     <div className="absolute -top-24 -right-24 w-64 h-64 bg-foreground/[0.03] rounded-full blur-3xl pointer-events-none group-hover:bg-foreground/[0.08] transition-colors duration-700" />
 

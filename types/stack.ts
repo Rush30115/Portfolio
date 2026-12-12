@@ -6,6 +6,8 @@ export type StackItem = {
 
 export type StackCategories = {
     embedded?: StackItem[];
+    silicon?: StackItem[];
+    aiSystems?: StackItem[];
     protocols?: StackItem[];
     languages?: StackItem[];
     tools?: StackItem[];

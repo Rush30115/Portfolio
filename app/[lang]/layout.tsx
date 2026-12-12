@@ -20,18 +20,22 @@ const siteUrl = "https://rush30115.github.io/Portfolio";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rush30115.github.io"),
-  title: "Rushank Kamatagi | Embedded Systems, VLSI & IoT Portfolio",
+  title: "Rushank Kamatagi | Silicon, Embedded Systems & Edge-AI Portfolio",
   description:
-    "Official portfolio of Rushank Kamatagi — Electronics & Communication Engineering (ECE) student specializing in Embedded Systems, ESP32/ESP-IDF firmware, VLSI, and Full-Stack development.",
+    "Portfolio of Rushank Kamatagi — ECE undergraduate building SystemVerilog RTL & formal EDA tools, chip-level KiCad PCBs, ESP-IDF firmware, and offline Edge-AI voice systems.",
   keywords: [
     "Rushank Kamatagi",
     "Rushank Kamatagi Portfolio",
-    "Rushank",
     "Embedded Systems",
+    "VLSI",
+    "SystemVerilog",
+    "Verilator",
+    "Yosys",
     "ESP32",
     "ESP-IDF",
+    "KiCad",
+    "Edge AI",
     "IoT",
-    "VLSI",
     "BLDEA",
     "Vijayapura",
   ],
@@ -41,9 +45,9 @@ export const metadata: Metadata = {
     canonical: "/Portfolio/en/",
   },
   openGraph: {
-    title: "Rushank Kamatagi | Embedded Systems, VLSI & IoT Portfolio",
+    title: "Rushank Kamatagi | Silicon, Embedded Systems & Edge-AI Portfolio",
     description:
-      "Official portfolio of Rushank Kamatagi — Electronics & Communication Engineering student specializing in Embedded Systems, VLSI, and IoT.",
+      "Portfolio of Rushank Kamatagi — ECE undergraduate building SystemVerilog RTL & EDA tools, KiCad PCBs, ESP-IDF firmware, and offline Edge-AI systems.",
     url: `${siteUrl}/en/`,
     siteName: "Rushank Kamatagi",
     images: [
@@ -59,9 +63,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rushank Kamatagi | Embedded Systems, VLSI & IoT Portfolio",
+    title: "Rushank Kamatagi | Silicon, Embedded Systems & Edge-AI Portfolio",
     description:
-      "Official portfolio of Rushank Kamatagi — Embedded Systems, VLSI, and IoT Portfolio.",
+      "SystemVerilog RTL, EDA verification, chip-level KiCad PCBs, ESP-IDF firmware, and offline Edge-AI.",
     creator: "@rushank3011",
     images: ["/Portfolio/rushank.jpeg"],
   },
@@ -111,14 +115,19 @@ const personJsonLd = {
   ],
   knowsAbout: [
     "Embedded Systems",
+    "SystemVerilog",
+    "Verilator",
+    "Yosys",
+    "OpenROAD",
     "ESP32",
     "ESP-IDF",
     "FreeRTOS",
-    "VLSI",
-    "Digital Logic",
+    "KiCad PCB Design",
+    "Edge AI",
+    "ONNX Runtime",
+    "Android NDK",
     "IoT",
     "Python",
-    "Next.js",
   ],
 };
 

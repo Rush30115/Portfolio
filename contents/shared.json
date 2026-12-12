@@ -42,12 +42,11 @@
             },
             {
                 "name": "BLE",
-                "icon": "/stack/bluetooth.svg",
-                "featured": true
+                "icon": "/stack/bluetooth.svg"
             },
             {
-                "name": "Sensor Interfacing",
-                "icon": "/stack/sensors.svg",
+                "name": "KiCad",
+                "icon": "/stack/kicad.svg",
                 "featured": true
             },
             {
@@ -56,8 +55,73 @@
                 "featured": true
             },
             {
+                "name": "Sensor Interfacing",
+                "icon": "/stack/sensors.svg"
+            },
+            {
                 "name": "Hardware Debugging",
                 "icon": "/stack/debugging.svg"
+            }
+        ],
+        "silicon": [
+            {
+                "name": "Verilog / SystemVerilog",
+                "icon": "/stack/verilog.svg",
+                "featured": true
+            },
+            {
+                "name": "Verilator",
+                "icon": "/stack/verilator.svg",
+                "featured": true
+            },
+            {
+                "name": "Yosys SAT",
+                "icon": "/stack/yosys.svg",
+                "featured": true
+            },
+            {
+                "name": "OpenROAD",
+                "icon": "/stack/openroad.svg",
+                "featured": true
+            },
+            {
+                "name": "Cocotb",
+                "icon": "/stack/cocotb.svg"
+            },
+            {
+                "name": "Digital Logic",
+                "icon": "/stack/logic.svg"
+            }
+        ],
+        "aiSystems": [
+            {
+                "name": "PyTorch",
+                "icon": "/stack/pytorch.svg",
+                "featured": true
+            },
+            {
+                "name": "ONNX Runtime",
+                "icon": "/stack/onnx.svg",
+                "featured": true
+            },
+            {
+                "name": "whisper.cpp",
+                "icon": "/stack/whisper.svg",
+                "featured": true
+            },
+            {
+                "name": "Android NDK",
+                "icon": "/stack/androidndk.svg",
+                "featured": true
+            },
+            {
+                "name": "Hugging Face",
+                "icon": "/stack/huggingface.svg"
+            },
+            {
+                "name": "Edge AI",
+                "icon": "/stack/edgeai.svg",
+                "featured": true
             }
         ],
         "protocols": [
@@ -77,17 +141,21 @@
                 "featured": true
             },
             {
-                "name": "TCP/IP",
-                "icon": "/stack/tcpip.svg"
-            },
-            {
-                "name": "MQTT",
-                "icon": "/stack/mqtt.svg",
+                "name": "TCP/IP & UDP",
+                "icon": "/stack/tcpip.svg",
                 "featured": true
             },
             {
-                "name": "Modbus",
+                "name": "MQTT",
+                "icon": "/stack/mqtt.svg"
+            },
+            {
+                "name": "Modbus / RS-485",
                 "icon": "/stack/modbus.svg"
+            },
+            {
+                "name": "ADB & scrcpy",
+                "icon": "/stack/adb.svg"
             }
         ],
         "languages": [
@@ -107,25 +175,19 @@
                 "featured": true
             },
             {
-                "name": "JavaScript",
-                "icon": "/stack/javascript.svg",
-                "featured": true
+                "name": "Kotlin",
+                "icon": "/stack/kotlin.svg"
             },
             {
-                "name": "Node.js",
-                "icon": "/stack/nodejs.svg"
+                "name": "JavaScript",
+                "icon": "/stack/javascript.svg"
+            },
+            {
+                "name": "Next.js",
+                "icon": "/stack/nextjs.svg"
             }
         ],
         "tools": [
-            {
-                "name": "KiCad",
-                "icon": "/stack/kicad.svg",
-                "featured": true
-            },
-            {
-                "name": "DesignSpark PCB",
-                "icon": "/stack/designspark.svg"
-            },
             {
                 "name": "Linux",
                 "icon": "/stack/linux.svg",
@@ -137,13 +199,13 @@
                 "featured": true
             },
             {
+                "name": "PyQt5",
+                "icon": "/stack/pyqt.svg"
+            },
+            {
                 "name": "Wokwi",
                 "icon": "/stack/wokwi.svg",
                 "featured": true
-            },
-            {
-                "name": "Blynk IoT",
-                "icon": "/stack/blynk.svg"
             },
             {
                 "name": "ThingSpeak",
@@ -152,31 +214,13 @@
             {
                 "name": "Flask",
                 "icon": "/stack/flask.svg"
-            },
-            {
-                "name": "Django",
-                "icon": "/stack/django.svg"
-            },
-            {
-                "name": "Hugging Face",
-                "icon": "/stack/huggingface.svg",
-                "featured": true
             }
         ],
         "lab": [
             {
-                "name": "Multimeter",
-                "icon": "/stack/multimeter.svg",
-                "featured": true
-            },
-            {
                 "name": "PID Control",
                 "icon": "/stack/pid.svg",
                 "featured": true
-            },
-            {
-                "name": "Root-Cause Analysis",
-                "icon": "/stack/debugging.svg"
             },
             {
                 "name": "Rapid Prototyping",
@@ -184,11 +228,14 @@
                 "featured": true
             },
             {
-                "name": "Edge AI",
-                "icon": "/stack/edgeai.svg",
+                "name": "Multimeter",
+                "icon": "/stack/multimeter.svg",
                 "featured": true
+            },
+            {
+                "name": "Root-Cause Analysis",
+                "icon": "/stack/debugging.svg"
             }
         ]
     }
 }
-

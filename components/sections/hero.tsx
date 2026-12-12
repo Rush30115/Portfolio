@@ -4,8 +4,14 @@ import { useRef, useState, useCallback } from "react";
 import Image from "next/image";
 import { useScroll, useTransform, useMotionTemplate, motion } from "framer-motion";
 import { useLanguage } from "@/providers/language-provider";
-import { ArrowRight, Mouse } from "lucide-react";
+import { ArrowRight, ChevronDown, ExternalLink, FileText, Mouse } from "lucide-react";
 import dynamic from "next/dynamic";
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { InteractiveParticles } from "@/components/effects/interactive-particles";
 import { getAssetPath } from "@/lib/assets";
 
@@ -132,6 +138,63 @@ export default function Hero() {
                                 {dict.exploreProjects}
                             </span>
                         </button>
+
+                        <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                                <button
+                                    type="button"
+                                    className="w-fit group relative flex h-12 xl:h-16 cursor-pointer items-center justify-center px-6 xl:px-8 text-muted-foreground transition-all duration-500 hover:text-foreground hover:bg-secondary/15 rounded-full border border-border/50 hover:border-border backdrop-blur-sm"
+                                >
+                                    <span className="relative z-10 text-xs xl:text-base font-semibold tracking-[0.15em] uppercase flex items-center gap-2 xl:gap-3">
+                                        <FileText className="w-3.5 xl:w-5 h-3.5 xl:h-5 opacity-60 group-hover:opacity-100 transition-opacity" />
+                                        {dict.downloadResume || "Resume"}
+                                        <ChevronDown className="w-3.5 xl:w-4 h-3.5 xl:h-4 opacity-60 group-hover:opacity-100 transition-transform duration-300" />
+                                    </span>
+                                </button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent
+                                align="start"
+                                sideOffset={10}
+                                className="w-72 rounded-2xl border border-border/60 bg-background/95 p-2 backdrop-blur-xl shadow-2xl"
+                            >
+                                <DropdownMenuItem asChild className="cursor-pointer rounded-xl px-3.5 py-2.5 focus:bg-secondary/40">
+                                    <a
+                                        href={getAssetPath("/Rushank_Resume_Embedded_EdgeAI.pdf")}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="flex items-center justify-between w-full gap-3"
+                                    >
+                                        <div className="flex flex-col">
+                                            <span className="text-xs font-semibold tracking-wider uppercase text-foreground">
+                                                Embedded &amp; Edge-AI
+                                            </span>
+                                            <span className="text-[11px] text-muted-foreground">
+                                                ESP-IDF, FreeRTOS, KiCad, ONNX
+                                            </span>
+                                        </div>
+                                        <ExternalLink className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+                                    </a>
+                                </DropdownMenuItem>
+                                <DropdownMenuItem asChild className="cursor-pointer rounded-xl px-3.5 py-2.5 focus:bg-secondary/40">
+                                    <a
+                                        href={getAssetPath("/Rushank_Resume_VLSI_RTL.pdf")}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="flex items-center justify-between w-full gap-3"
+                                    >
+                                        <div className="flex flex-col">
+                                            <span className="text-xs font-semibold tracking-wider uppercase text-foreground">
+                                                VLSI, RTL &amp; Hardware
+                                            </span>
+                                            <span className="text-[11px] text-muted-foreground">
+                                                SystemVerilog, Verilator, Yosys, OpenROAD
+                                            </span>
+                                        </div>
+                                        <ExternalLink className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+                                    </a>
+                                </DropdownMenuItem>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
                     </div>
                 </div>
 

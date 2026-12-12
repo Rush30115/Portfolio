@@ -11,10 +11,10 @@ export default function RootPage() {
     <html lang="en">
       <head>
         <meta httpEquiv="refresh" content="0; url=./en/" />
-        <title>Rushank Kamatagi — Portfolio</title>
+        <title>Rushank Kamatagi — Silicon, Embedded &amp; Edge-AI Portfolio</title>
         <meta
           name="description"
-          content="Official portfolio of Rushank Kamatagi — Electronics & Communication Engineering student specializing in Embedded Systems, VLSI, and IoT."
+          content="Portfolio of Rushank Kamatagi — ECE undergraduate building SystemVerilog RTL & formal EDA tools, chip-level KiCad PCBs, ESP-IDF firmware, and offline Edge-AI systems."
         />
         <link rel="canonical" href="https://rush30115.github.io/Portfolio/en/" />
       </head>

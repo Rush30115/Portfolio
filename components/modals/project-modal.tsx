@@ -9,6 +9,8 @@ import {
 import { useLenisModal } from "@/hooks/use-lenis-modal";
 import { useLanguage } from "@/providers/language-provider";
 import { Github, ExternalLink } from "lucide-react";
+import Image from "next/image";
+import { getAssetPath } from "@/lib/assets";
 import type { ProjectItem } from "@/types/project";
 import { ShineButton } from "@/components/ui/shine-button";
 
@@ -53,9 +55,20 @@ export function ProjectModal({ open, onOpenChange, project }: ProjectModalProps)
                     </div>
 
                     <div className="p-6 sm:p-10 flex flex-col gap-10">
+                        {project.image && (
+                            <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-border/50 bg-secondary/20">
+                                <Image
+                                    src={getAssetPath(project.image)}
+                                    alt={project.title}
+                                    fill
+                                    sizes="(max-width: 800px) 95vw, 720px"
+                                    className="object-cover object-center"
+                                />
+                            </div>
+                        )}
                         <div>
                             <h3 className="text-sm tracking-widest text-muted-foreground uppercase mb-4">{dict.aboutProject}</h3>
-                            <p className="text-lg text-foreground/80 leading-relaxed font-light">
+                            <p className="text-lg text-foreground/80 leading-relaxed font-light whitespace-pre-line">
                                 {project.description}
                             </p>
                         </div>

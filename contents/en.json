@@ -1,56 +1,106 @@
 {
     "about": {
-        "intro": "Engineering **Silicon** & Software — *Electronics & Communication Engineer*.",
-        "description": "Mastering digital logic, CMOS fundamentals, and netlist-to-GDSII ASIC flows. I design high-performance physical chip layouts, program ESP32 firmware, and develop backend systems to connect the physical and digital domains.",
-        "full": "Hi, I'm **Rushank Kamatagi**. I am an Electronics & Communication Engineering (ECE) student specializing in hardware optimization and embedded systems.\n\nGrounded in digital logic design, CMOS fundamentals, and hardware description concepts, I study EDA tools and microcontroller architectures. Currently in my 4th Semester (Expected graduation 2028) at VTU (BLDEA’s V.P. Dr. P.G.H. College of Engineering & Technology).\n\nAlongside semiconductor engineering, I bridge physical hardware structures with intelligent software architectures — programming ESP32/Arduino microcontrollers, developing high-performance Python/Django backends, and building interactive web interfaces with precision and reliable execution."
+        "intro": "Engineering **Silicon** & Systems — *Electronics & Communication Engineer*.",
+        "description": "Building across RTL verification, chip-level KiCad PCB design, ESP32/ESP-IDF firmware, and offline Edge-AI pipelines that run directly on embedded, desktop, and mobile hardware.",
+        "full": "Hi, I'm **Rushank Kamatagi**. I am an Electronics & Communication Engineering (ECE) undergraduate (Class of 2028) at VTU (BLDEA’s V.P. Dr. P.G.H. College of Engineering & Technology, Vijayapura) and a Core Member of Idea-Café (R&D Cell / IIC).\n\nOn the **hardware and silicon** side, I work on SystemVerilog RTL architecture and formal EDA verification flows (Verilator, Yosys SAT, OpenROAD, Cocotb) alongside industrial chip-level KiCad schematic capture (`ESP32-S3`, `4G LTE`, `DS3231M`, `RS-485/RTD/4–20 mA` sensor interfaces) and dual-core FreeRTOS firmware in ESP-IDF.\n\nOn the **systems and Edge-AI** side, I build low-latency audio DSP and offline inference pipelines—combining real-time PyTorch STFT enhancement over ESP8266/ESP32 Wi-Fi with cross-platform local dictation (`C++` Android NDK + `ONNX Runtime` + `whisper.cpp`), Linux desktop continuity tools (`PyQt5` + wireless `ADB`/`scrcpy`), and native GNOME Shell extensions."
     },
     "manifesto": [
-        "DIGITAL LOGIC",
+        "RTL & SILICON",
         "CIRCUIT DESIGN",
         "HARDWARE PRECISION",
-        "FIRST PRINCIPLES THINKING",
+        "OFFLINE EDGE AI",
         "EMBEDDED RELIABILITY",
-        "FULL STACK COHESION"
+        "SYSTEMS ENGINEERING"
     ],
     "projects": [
         {
             "id": "1",
-            "title": "Drowsiness Detection System",
-            "category": "Computer Vision & IoT",
+            "title": "AI Speech Enhancement & AI Flow",
+            "category": "Edge AI, Embedded DSP & Voice Systems",
             "year": "2026",
-            "description": "Developed a safety-focused hardware-software prototype on an RC Car platform to prevent driver fatigue incidents.\n\nDeployed Hugging Face vision models on a Python backend with real-time video stream processing. Integrated immediate physical alerting mechanisms (buzzer and motor cut-off ignition switch) via Arduino microcontroller over serial communication.",
-            "image": "",
-            "repo": "https://github.com/Rush30115/DROWSINESS-DETECTION-SYSTEM",
+            "description": "End-to-end offline voice pipeline pairing an ESP8266 (16 ms UDP with WMM AC_VO QoS) and ESP32 (ESP-IDF v5.4 FreeRTOS) + INMP441 MEMS mic + SSD1306 OLED with a real-time PyTorch SpeechUNet STFT+OLA denoiser.\n\nExtended into AI Flow—a 100% local Wispr-Flow-style dictation engine across Linux desktop (dynamic island pill, Hinglish/Indian tech vocabulary adaptation, smart list formatting) and native Android (C++ NDK/JNI, ONNX Runtime, whisper.cpp, Liquid Glass overlay pill, and Accessibility auto-paste).",
+            "image": "/projects/ai-speech-spectrogram.png",
+            "repo": "https://github.com/Rush30115/AI-VOICE-ENHANCER-AND-NOISE-CANCELLATION",
             "stack": [
-                "Python",
-                "Arduino",
-                "Hugging Face",
-                "OpenCV",
-                "IoT"
+                "ESP8266 / ESP32",
+                "PyTorch SpeechUNet",
+                "ONNX Runtime",
+                "whisper.cpp",
+                "Android NDK (C++)",
+                "Linux Python"
             ]
         },
         {
             "id": "2",
-            "title": "Autonomous Maze-Solving Robot",
-            "category": "Robotics & Embedded C++",
+            "title": "RTL Optimizer Agent",
+            "category": "VLSI, Formal Verification & EDA",
             "year": "2026",
-            "description": "Assembled and programmed a fully functional autonomous maze-solving robot in a strict 12-hour build fest.\n\nDesigned path-detection infrared (IR) sensor arrays and coded maze navigation logic with a tuned PID control loop in C++ on an Arduino platform for fast, real-time error correction and cornering.",
+            "description": "Local web workspace and CLI (`rtl_agent`) for AI-assisted Verilog/SystemVerilog RTL optimization backed by deterministic verification gates.\n\nKeeps original RTL immutable and promotes candidate rewrites only after Verilator lint, Yosys SAT formal equivalence checking, and OpenROAD / Nangate45 Liberty timing and area evaluation confirm strict correctness and measurable improvement.",
             "image": "",
-            "repo": "https://github.com/Rush30115",
             "stack": [
-                "C++",
-                "Arduino",
-                "PID Control",
-                "IR Sensors",
-                "Robotics"
+                "SystemVerilog",
+                "Verilator",
+                "Yosys SAT",
+                "OpenROAD",
+                "Liberty Timing",
+                "Python"
             ]
         },
         {
             "id": "3",
+            "title": "AIOT-DL-MC2 Chip-Level Data Logger PCB",
+            "category": "Industrial Hardware & KiCad",
+            "year": "2026",
+            "description": "Industrial 2–3 channel data logger mainboard architecture in KiCad transitioning a 6-slot dev-board prototype onto bare silicon (ESP32-S3, A7672S-class 4G LTE modem, DS3231M RTC, and 1.2\" I2C OLED) within a 122 x 77 x 24 mm enclosure.\n\nPreserves backward compatibility with six plug-in field sensor cards (4–20 mA / 0–10 V, isolated DI, RS-485 Modbus, PT100/1000 RTD, Thermocouple, and SHT40 probe).",
+            "image": "",
+            "stack": [
+                "KiCad",
+                "ESP32-S3 (Bare IC)",
+                "A7672S LTE",
+                "DS3231M RTC",
+                "RS-485 / SPI / I2C",
+                "PCB Architecture"
+            ]
+        },
+        {
+            "id": "4",
+            "title": "tiny-gpu 2.0",
+            "category": "Computer Architecture & SystemVerilog",
+            "year": "2026",
+            "description": "Educational 8-bit data, 16-bit instruction GPGPU extended in SystemVerilog from `adam-maj/tiny-gpu` to support masked partial-block execution and divergent branch handling.\n\nImplemented independent per-thread PCs, per-thread `RET` retirement with rotating lane selection, wrap-modulo unsigned `{N, Z, P}` arithmetic/comparisons, latched kernel launch control, and automated Icarus Verilog, Cocotb randomized memory regressions, Verilator lint, and `sv2v`/Yosys synthesis checks.",
+            "image": "/projects/tiny-gpu-arch.png",
+            "stack": [
+                "SystemVerilog",
+                "Cocotb",
+                "Icarus Verilog",
+                "Verilator",
+                "Yosys",
+                "GPU Architecture"
+            ]
+        },
+        {
+            "id": "5",
+            "title": "Xiaomi Interconnect for Linux",
+            "category": "Desktop Systems & Linux Continuity",
+            "year": "2026",
+            "description": "Open-source Ubuntu/Linux desktop application and `--json` CLI bringing Xiaomi HyperConnect-style device continuity to Linux using Python, PyQt5, authorized wireless ADB, and `scrcpy 5.0.1`.\n\nVerified on Xiaomi Pad 7 (HyperOS 3) with device identity enforcement, SHA-256 verified file transfers, live battery telemetry, and screen/camera/clipboard adapters backed by 111 regression tests.",
+            "image": "",
+            "repo": "https://github.com/Rush30115/xiaomi-interconnect-linux",
+            "stack": [
+                "Python",
+                "PyQt5",
+                "Linux",
+                "Wireless ADB",
+                "scrcpy",
+                "HyperOS"
+            ]
+        },
+        {
+            "id": "6",
             "title": "Reliable ESP32 Data Logger & OTA",
             "category": "Industrial IoT & Embedded Systems",
             "year": "2026",
-            "description": "An industrial-grade, fault-tolerant ESP32 IoT telemetry platform engineered with ESP-IDF v5.4 and FreeRTOS dual-core task isolation.\n\nFeatures real-time microsecond bit-banging on Core 1, LittleFS circular store-and-forward flash buffer, Ubidots REST cloud telemetry with CRC-16 checksums, and a secure dual-partition (ping-pong) HTTPS Over-The-Air firmware upgrade engine with mbedTLS encryption and anti-rollback protection.",
+            "description": "Fault-tolerant industrial telemetry platform engineered with ESP-IDF v5.4 and FreeRTOS dual-core task isolation.\n\nFeatures Core 1 microsecond sensor acquisition, LittleFS circular store-and-forward flash buffering, CRC-16 checksummed REST cloud telemetry, and ping-pong dual-partition HTTPS OTA updates with mbedTLS encryption and anti-rollback protection.",
             "image": "",
             "repo": "https://github.com/Rush30115/Reliable_ESP32_Data_Logger_with_OTA",
             "stack": [
@@ -63,20 +113,34 @@
             ]
         },
         {
-            "id": "4",
-            "title": "Xiaomi Interconnect for Linux",
-            "category": "Desktop Systems & Linux Continuity",
+            "id": "7",
+            "title": "Dynamic Island Liquid Glass (GNOME 46)",
+            "category": "Linux Desktop Extension & Shaders",
             "year": "2026",
-            "description": "An open-source Ubuntu/Linux desktop application and CLI bringing Xiaomi HyperConnect-style device continuity to Linux using Python, PyQt5, authorized wireless ADB, and scrcpy.\n\nSupports wireless pairing with Xiaomi/HyperOS identity enforcement, SHA-256 verified file transfers, live battery telemetry, and screen/camera/clipboard adapters, backed by 111 regression tests.",
+            "description": "Apple MacBook-inspired Dynamic Island integrated into the GNOME Shell 46 top bar (`dynamic-island-glass@rushank.dev`).\n\nFeatures real-time Liquid Glass refraction and specular rim shaders alongside live MPRIS media controls, interactive calendar & events, notification center, focus timer, and Control Center toggles.",
             "image": "",
-            "repo": "https://github.com/Rush30115/xiaomi-interconnect-linux",
+            "stack": [
+                "GNOME Shell 46",
+                "GJS / JavaScript",
+                "MPRIS",
+                "GLSL / CSS",
+                "Linux Desktop"
+            ]
+        },
+        {
+            "id": "8",
+            "title": "Drowsiness Detection System",
+            "category": "Computer Vision & IoT",
+            "year": "2026",
+            "description": "Safety-focused driver fatigue prototype on an RC vehicle combining Hugging Face vision and OpenCV Eye-Aspect-Ratio (`EAR`) tracking with a live Flask monitoring dashboard.\n\nTriggers hardware buzzer and motor ignition cut-off via Arduino over low-latency serial communication (<200 ms response).",
+            "image": "",
+            "repo": "https://github.com/Rush30115/DROWSINESS-DETECTION-SYSTEM",
             "stack": [
                 "Python",
-                "PyQt5",
-                "Linux",
-                "ADB",
-                "scrcpy",
-                "HyperOS"
+                "OpenCV",
+                "Hugging Face",
+                "Flask",
+                "Arduino"
             ]
         }
     ],
@@ -84,7 +148,7 @@
         {
             "id": "01",
             "year": "2022",
-            "description": "Completed Secondary School (Class X) under CBSE Curriculum at Kendriya Vidyalaya, Vijayapura with 82.5%, building strong analytical foundations in science and mathematics.",
+            "description": "Completed Secondary School (Class X, CBSE) at Kendriya Vidyalaya, Vijayapura with 82.5%, building foundations in mathematics and physical sciences.",
             "stack": [
                 "Mathematics",
                 "Physics",
@@ -94,7 +158,7 @@
         {
             "id": "02",
             "year": "2024",
-            "description": "Completed Pre-University Course (PUC - PCM) at JSS Pre-University College, Mysuru with a 90% score, sharpening calculus, physics, and computational thinking.",
+            "description": "Completed Pre-University Course (PUC - PCM) at JSS Pre-University College, Mysuru with 90%, focused on calculus, electromagnetism, and computational logic.",
             "stack": [
                 "Calculus",
                 "Electromagnetism",
@@ -104,23 +168,22 @@
         {
             "id": "03",
             "year": "2024 - 2028",
-            "description": "Pursuing Bachelor of Engineering (B.E.) in Electronics & Communication Engineering at BLDEA's V.P. Dr. P.G.H. CET, VTU. Focusing on Digital System Design, Microcontrollers (ESP32/Arduino), and C/C++ embedded programming.",
+            "description": "Pursuing B.E. in Electronics & Communication Engineering at BLDEA's V.P. Dr. P.G.H. CET (VTU). Core Member of Idea-Café (R&D Cell / IIC); 1st Place at Penta Tech (Advitiya 2026, KLE Hubballi) and 3rd Place in Poster Presentation (INVICTUS 2K26).",
             "stack": [
-                "C++",
-                "Digital Logic",
-                "Arduino",
-                "ESP32"
+                "Digital Logic / RTL",
+                "ESP32 / FreeRTOS",
+                "Edge AI",
+                "Advitiya 1st Place"
             ],
             "parallel": {
-                "title": "IoT Engineer Intern",
-                "subtitle": "AIoT Hub • Gujarat, India",
-                "description": "Currently engaged in industrial IoT hardware-software development, embedded firmware (ESP32/FreeRTOS), sensor interfacing, and cloud telemetry pipeline architectures.",
+                "title": "IoT Intern (Jul 2026 - Jan 2027)",
+                "subtitle": "AIoT Hub • Vadodara (Hybrid)",
+                "description": "Engineered ESP32/FreeRTOS firmware with LittleFS store-and-forward telemetry, debugged DS3231 RTC / TP4056 / LDO power rails in KiCad, and architected chip-level ESP32-S3 PCB conversion (AIOT-DL-MC2).",
                 "stack": [
-                    "IoT",
-                    "ESP32",
-                    "Embedded C/C++",
-                    "Telemetry",
-                    "Firmware"
+                    "ESP-IDF / FreeRTOS",
+                    "KiCad PCB",
+                    "LittleFS",
+                    "Hardware Debugging"
                 ]
             }
         }
